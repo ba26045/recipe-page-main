@@ -19,3 +19,181 @@
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
 }
+/* リセットCSS */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+/* 画面全体とメイン領域 */
+body {
+    max-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--color-stone-100);
+    color: var(--color-stone-600);
+    font-family: var(--font-family-sans);
+    font-size: var(--font-size-body);
+    line-height: 1.5;
+}
+
+main {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* レシピカード本体と画像（モバイル基準） */
+.recipe {
+    width: 100%;
+    background-color: var(--color-white);
+}
+
+.recipe__image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.recipe__title {
+    font-family: var(--font-family-sans);
+    font-size: clamp(2.25rem,5vw,2.5rem);
+    font-weight: var(--font-weight-regular);
+    color: var(--color-stone-900);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+.recipe_description {
+    margin-bottom: 2rem;
+}
+/* Preparation time */
+.prep-box {
+    background-color: var(--color-rose-50);
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.prep-box__title {
+    font-size: 1.25rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-rose-800);
+    margin-bottom: 1rem;
+}
+/* 6.各セクションの区切り線と共通見出し */
+.recipe__section {
+    padding-bottom: 2rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--color-stone-150);
+}
+
+.recipe__section:last-child {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: none;
+}
+
+.recipe__heading {
+    font-family: var(--font-family-sans);
+    font-size: 1.75rem;
+    font-weight: var(--font-weight-regular);
+    color: var(--color-brown-800);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+}
+
+/* 7.3つのリスト（点・番号の色と間隔） */
+.prep-box__list,
+.recipe__list,
+.recipe__steps {
+    padding-left: 1.5lem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.prep-box__list li,
+.recipe__list li,
+.recipe__steps li {
+    padding-left: 1rem;
+}
+
+.prep-box__list li::marker {
+    color: var(--color-rose-800);
+}
+
+.recipe__list li::marker {
+    color: var(--color-brown-800);
+}
+
+.recipe__steps li::marker {
+    color: var(--color-brown-800);
+    font-weight: var(--font-weight-bold);
+}
+
+/* 8.Nutrition（栄養成分テーブル） */
+.recipe__nutrition-note {
+    margin-bottom: 1.5rem;
+}
+
+.nutrition-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.nutrition-table tr {
+    border-bottom: 1px solid var(--color-stone-150);
+}
+
+.nutrition-table tr:last-child {
+    border-bottom: none;
+}
+
+.nutrition-table th,
+.nutrition-table td {
+    padding: 0.75rem 0;
+    width: 50%;
+}
+
+.nutrition-table th {
+    padding-left: 2rem;
+    text-align-last: left;
+    font-weight: var(--font-weight-regular);
+}
+
+/* 9.PC・タブレット表示(768px以上) */
+@media (min-width: 48rem){
+    body {
+        padding: 7.75rem 1.5rem 3rem;
+        gap: 2rem;
+    }
+
+    .recipe {
+        max-width: 46rem;
+        padding: 2.5em;
+        border-radius: 1.5rem;
+    }
+
+    .recipe__image {
+        border-radius: 0.75rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .recipe__content {
+        padding: 0;
+    }
+    /* 10.フッター（クレジット表記） */
+    .attribution {
+        font-size: 0.6875rem;
+        text-align: center;
+        padding: 1.5rem -1rem;
+    }
+    
+    .attribution a {
+        color: var(--color-brown-800);
+    }
+}
